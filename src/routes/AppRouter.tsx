@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import { RoleGuard } from '@/components/layout/RoleGuard';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
+import { DocumentsAdminPage } from '@/features/documents/DocumentsAdminPage';
 import { useAuthStore } from '@/stores/useAuthStore';
 
 function Proximamente({ modulo }: { modulo: string }) {
@@ -41,7 +42,7 @@ export function AppRouter() {
 
         {/* Panel de administración documental: exclusivo para ADMIN */}
         <Route element={<RoleGuard allowedRoles={['ADMIN']} />}>
-          <Route path="/admin/documents" element={<Proximamente modulo="Base de conocimiento" />} />
+          <Route path="/admin/documents" element={<DocumentsAdminPage />} />
         </Route>
 
         {/* Redirección por defecto */}
