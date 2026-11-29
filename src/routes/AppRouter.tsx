@@ -2,12 +2,9 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import { RoleGuard } from '@/components/layout/RoleGuard';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
+import { ChatPage } from '@/features/chat/ChatPage';
 import { DocumentsAdminPage } from '@/features/documents/DocumentsAdminPage';
 import { useAuthStore } from '@/stores/useAuthStore';
-
-function Proximamente({ modulo }: { modulo: string }) {
-  return <p className="p-6 text-muted-foreground">{modulo}: en desarrollo.</p>;
-}
 
 function PublicOnlyRoute() {
   const { accessToken, user } = useAuthStore();
@@ -36,8 +33,8 @@ export function AppRouter() {
 
         {/* Módulo de consultas: accesible para USER y ADMIN */}
         <Route element={<RoleGuard allowedRoles={['USER', 'ADMIN']} />}>
-          <Route path="/chat" element={<Proximamente modulo="Tutor inteligente" />} />
-          <Route path="/chat/:conversationId" element={<Proximamente modulo="Tutor inteligente" />} />
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/chat/:conversationId" element={<ChatPage />} />
         </Route>
 
         {/* Panel de administración documental: exclusivo para ADMIN */}
